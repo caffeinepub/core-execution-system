@@ -1,0 +1,268 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T05:20:42.863Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 14,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement user data schema with XP (Total and Current), Level calculated as sqrt(TotalXP / 100), Multiplier starting at 1.0x, Streak Count for consecutive Main Quest completions, Rank string (Drifter, Executor, Operator, Builder, Commander) based on Level, and World Balances as 5 floats for Wealth, Body, Mind, Identity, and Visibility",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement daily reset mechanism that triggers at 00:00 local time: reset Main Quest completion status, reset once-per-day button availability (Workout Logged), check and trigger streak-break logic if Main Quest was not completed. Ensure all state changes are persisted to localStorage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create History Log view displaying chronological list of all actions with columns: Action name, XP Earned (including multipliers applied), and Timestamp. Log should be simple, scannable, and show complete history of user activity",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/HistoryLog.tsx",
+          "frontend/src/hooks/useActionHistory.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/HistoryLog.tsx",
+          "frontend/src/hooks/useActionHistory.ts"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Ensure zero social features: no friends list, no social feeds, no leaderboards comparing users, no multiplayer elements. System tracks only individual user progress with self-comparison over time. No notification system - user must manually open app to engage",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Dashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Dashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Implement localStorage-based data persistence for all user data including XP, Level, Multiplier, Streak Count, Rank, World Balances, action history, and unlock status. Ensure data survives page refreshes and browser sessions",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Implement visual feedback system for quest button interactions: display XP earned amount with animated flash effect when buttons are pressed, show multipliers applied in real-time, change flame icon from grey to orange when Main Quest is completed, update progress bar smoothly after XP changes",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/XpFeedback.tsx",
+          "frontend/src/components/QuestButtons.tsx",
+          "frontend/src/components/CircularProgress.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/XpFeedback.tsx",
+          "frontend/src/components/QuestButtons.tsx",
+          "frontend/src/components/CircularProgress.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create 5 World Categories with weighted XP multipliers: WORLD_WEALTH (1.5x weight), WORLD_BODY (1.0x weight), WORLD_MIND (1.2x weight), WORLD_IDENTITY (1.3x weight), WORLD_VISIBILITY (1.1x weight). Every logged action must be tagged to one of these worlds and apply the corresponding weight multiplier",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement 5 Fast-Action Quest Buttons with specific logic: Main Quest Done (once per day, 150 XP + maintains streak), Deep Work Hour (repeatable, 40 XP), Workout Logged (once per day, 50 XP), Impulse Resisted (repeatable, 30 XP), Content Shipped (repeatable, 60 XP). Each button must apply current streak multiplier and world weight to XP earned",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement Relapse/Penalty system with Impulse Scroll button that deducts 50 XP (subject to world weight and any unlocked buffs), and automatic streak reset logic that triggers at 00:00 if Main Quest was not completed, resetting Streak Count to 0 and Multiplier to 1.0x",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement Streak Multiplier progression system: Days 1-6 use 1.0x multiplier, Days 7-20 use 1.2x, Days 21-59 use 1.5x, Days 60+ use 2.0x (God Mode). Multiplier must apply to all XP earned from quest buttons using formula: XP_Earned = BaseXP × Multiplier",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement Skill Tree Unlocks system that monitors cumulative totals: Deep Work Tier 1 unlocks after 50 total hours logged (reduces Impulse Scroll penalty by 10%), Wealth Tier 1 unlocks after 5,000 XP earned in Wealth world (applies 1.1x multiplier to all Wealth tasks)",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement Weekly Boss Battle system that triggers on Sunday reset: User must input one high-friction task name, completion awards 500 XP, failure to complete by midnight Sunday results in -200 XP penalty. Track Boss Battle status and completion separately from daily quests",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/BossBattle.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/BossBattle.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create Cyber-Military themed dashboard UI with high-contrast dark mode using neon green for progress, electric blue for Mind actions, crimson for penalties, and gold for Boss Battle. Dashboard layout: top section displays large Level number and Rank title, center section shows circular progress bar for XP to next level with flame icon inside showing streak count, bottom section contains 5 large tactile Fast-Action buttons",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Dashboard.tsx",
+          "frontend/src/components/LevelDisplay.tsx",
+          "frontend/src/components/CircularProgress.tsx",
+          "frontend/public/assets/generated/.gitkeep"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Dashboard.tsx",
+          "frontend/src/components/LevelDisplay.tsx",
+          "frontend/src/components/CircularProgress.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement pentagon-shaped Radar Chart visualization showing current balance across all 5 Worlds (Wealth, Body, Mind, Identity, Visibility). Chart should clearly indicate which world categories are being neglected based on relative XP distribution",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/RadarChart.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/RadarChart.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/flame-grey.dim_128x128.png",
+    "frontend/public/assets/generated/flame-orange.dim_128x128.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/BossBattle.tsx",
+    "frontend/src/components/CircularProgress.tsx",
+    "frontend/src/components/Dashboard.tsx",
+    "frontend/src/components/HistoryLog.tsx",
+    "frontend/src/components/ImpulseScrollButton.tsx",
+    "frontend/src/components/LevelDisplay.tsx",
+    "frontend/src/components/QuestButtons.tsx",
+    "frontend/src/components/RadarChart.tsx",
+    "frontend/src/components/XpFeedback.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActionHistory.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useQuestActions.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

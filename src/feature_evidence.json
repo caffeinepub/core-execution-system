@@ -1,0 +1,138 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-5-fast-action-quest-buttons-with-specific-logic-main-quest-done-once-per-day-150-xp-maintains-streak-deep-work-hour-repeatable-40-xp-workout-logged-once-per-day-50-xp-impulse-resisted-repeatable-30-xp-content-shipped-repeatable-60-xp-each-button-must-apply-current-streak-multiplier-and-world-weight-to-xp-earned",
+      "featureTitle": "Implement 5 Fast-Action Quest Buttons with specific logic: Main Quest Done (once per day, 150 XP + maintains streak), Deep Work Hour (repeatable, 40 XP), Workout Logged (once per day, 50 XP), Impulse Resisted (repeatable, 30 XP), Content Shipped (repeatable, 60 XP). Each button must apply current streak multiplier and world weight to XP earned",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-weekly-boss-battle-system-that-triggers-on-sunday-reset-user-must-input-one-high-friction-task-name-completion-awards-500-xp-failure-to-complete-by-midnight-sunday-results-in-200-xp-penalty-track-boss-battle-status-and-completion-separately-from-daily-quests",
+      "featureTitle": "Implement Weekly Boss Battle system that triggers on Sunday reset: User must input one high-friction task name, completion awards 500 XP, failure to complete by midnight Sunday results in -200 XP penalty. Track Boss Battle status and completion separately from daily quests",
+      "files": [
+        "frontend/src/components/BossBattle.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-cyber-military-themed-dashboard-ui-with-high-contrast-dark-mode-using-neon-green-for-progress-electric-blue-for-mind-actions-crimson-for-penalties-and-gold-for-boss-battle-dashboard-layout-top-section-displays-large-level-number-and-rank-title-center-section-shows-circular-progress-bar-for-xp-to-next-level-with-flame-icon-inside-showing-streak-count-bottom-section-contains-5-large-tactile-fast-action-buttons",
+      "featureTitle": "Create Cyber-Military themed dashboard UI with high-contrast dark mode using neon green for progress, electric blue for Mind actions, crimson for penalties, and gold for Boss Battle. Dashboard layout: top section displays large Level number and Rank title, center section shows circular progress bar for XP to next level with flame icon inside showing streak count, bottom section contains 5 large tactile Fast-Action buttons",
+      "files": [
+        "frontend/src/components/CircularProgress.tsx",
+        "frontend/src/components/Dashboard.tsx",
+        "frontend/src/components/LevelDisplay.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-pentagon-shaped-radar-chart-visualization-showing-current-balance-across-all-5-worlds-wealth-body-mind-identity-visibility-chart-should-clearly-indicate-which-world-categories-are-being-neglected-based-on-relative-xp-distribution",
+      "featureTitle": "Implement pentagon-shaped Radar Chart visualization showing current balance across all 5 Worlds (Wealth, Body, Mind, Identity, Visibility). Chart should clearly indicate which world categories are being neglected based on relative XP distribution",
+      "files": [
+        "frontend/src/components/RadarChart.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-history-log-view-displaying-chronological-list-of-all-actions-with-columns-action-name-xp-earned-including-multipliers-applied-and-timestamp-log-should-be-simple-scannable-and-show-complete-history-of-user-activity",
+      "featureTitle": "Create History Log view displaying chronological list of all actions with columns: Action name, XP Earned (including multipliers applied), and Timestamp. Log should be simple, scannable, and show complete history of user activity",
+      "files": [
+        "frontend/src/components/HistoryLog.tsx",
+        "frontend/src/hooks/useActionHistory.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-zero-social-features-no-friends-list-no-social-feeds-no-leaderboards-comparing-users-no-multiplayer-elements-system-tracks-only-individual-user-progress-with-self-comparison-over-time-no-notification-system-user-must-manually-open-app-to-engage",
+      "featureTitle": "Ensure zero social features: no friends list, no social feeds, no leaderboards comparing users, no multiplayer elements. System tracks only individual user progress with self-comparison over time. No notification system - user must manually open app to engage",
+      "files": [
+        "frontend/src/components/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-visual-feedback-system-for-quest-button-interactions-display-xp-earned-amount-with-animated-flash-effect-when-buttons-are-pressed-show-multipliers-applied-in-real-time-change-flame-icon-from-grey-to-orange-when-main-quest-is-completed-update-progress-bar-smoothly-after-xp-changes",
+      "featureTitle": "Implement visual feedback system for quest button interactions: display XP earned amount with animated flash effect when buttons are pressed, show multipliers applied in real-time, change flame icon from grey to orange when Main Quest is completed, update progress bar smoothly after XP changes",
+      "files": [
+        "frontend/src/components/CircularProgress.tsx",
+        "frontend/src/components/QuestButtons.tsx",
+        "frontend/src/components/XpFeedback.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component that handles Internet Identity authentication and renders the Dashboard once authenticated, with ThemeProvider wrapper for dark mode.",
+  "frontend/src/components/Dashboard.tsx": "Primary dashboard layout component that orchestrates all major UI sections including level display, progress circle, quest buttons, radar chart, boss battle, and history log with toggle functionality.",
+  "frontend/src/components/LevelDisplay.tsx": "Displays the user's current level number and rank title with rank-specific color coding matching the cyber-military theme.",
+  "frontend/src/components/CircularProgress.tsx": "Renders an animated circular progress bar showing XP progress to next level with centered flame icon that changes color based on Main Quest completion status and displays streak count.",
+  "frontend/src/components/QuestButtons.tsx": "Contains the 5 main quest action buttons (Main Quest, Deep Work, Workout, Impulse Resisted, Content Shipped) with proper daily limits, XP calculations, and visual feedback.",
+  "frontend/src/components/ImpulseScrollButton.tsx": "Red penalty button that deducts XP when clicked, with confirmation warning and Deep Work Tier 1 buff support.",
+  "frontend/src/components/XpFeedback.tsx": "Animated floating notification that displays XP earned with multiplier breakdown when quest buttons are clicked.",
+  "frontend/src/components/RadarChart.tsx": "SVG-based pentagon radar chart visualization showing balance across the 5 world categories (Wealth, Body, Mind, Identity, Visibility).",
+  "frontend/src/components/BossBattle.tsx": "Weekly boss battle interface allowing users to set high-friction tasks, complete them for 500 XP, with gold-themed styling.",
+  "frontend/src/components/HistoryLog.tsx": "Scrollable list view displaying chronological action history with XP amounts and timestamps.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching user status and executing quest completion and XP reduction mutations with proper cache invalidation.",
+  "frontend/src/hooks/useQuestActions.ts": "Custom hook that wraps quest mutations and integrates with action history logging.",
+  "frontend/src/hooks/useActionHistory.ts": "Manages localStorage-based action history with add/retrieve functionality for tracking all user operations.",
+  "frontend/src/index.css": "Global styles with cyber-military dark theme using OKLCH color system, custom animations for XP feedback, and high-contrast color palette.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with cyber-military theme colors (neonGreen, electricBlue, crimson, gold), custom shadows, and tactical font families."
+}

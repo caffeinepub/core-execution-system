@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "CORE EXECUTION SYSTEM (CES): A zero-friction, high-consequence behavioral architecture app that converts life actions into a score-based RPG with XP, levels, streak multipliers, and 5 world categories (Wealth, Body, Mind, Identity, Visibility)",
+  "architectural_notes": [
+    "React/Tailwind or Flutter stack for mobile web app",
+    "LocalStorage for client-side data persistence",
+    "Level calculation: sqrt(TotalXP / 100) or tier-based lookup",
+    "XP formula: BaseXP × Multiplier × World Weight",
+    "Rank progression: Drifter → Executor → Operator → Builder → Commander",
+    "Command center aesthetic: high-contrast dark mode with tactical UI elements",
+    "Single-user architecture: no backend auth or social features",
+    "Daily reset trigger at midnight (00:00) for Main Quest status"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Neon flame icon for streak counter in grey and orange states, suitable for circular progress display (flame-grey.dim_128x128.png)\n- Neon flame icon for streak counter in orange active state (flame-orange.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-5-fast-action-quest-buttons-with-specific-logic-main-quest-done-once-per-day-150-xp-maintains-streak-deep-work-hour-repeatable-40-xp-workout-logged-once-per-day-50-xp-impulse-resisted-repeatable-30-xp-content-shipped-repeatable-60-xp-each-button-must-apply-current-streak-multiplier-and-world-weight-to-xp-earned",
+      "title": "Implement 5 Fast-Action Quest Buttons with specific logic: Main Quest Done (once per day, 150 XP + maintains streak), Deep Work Hour (repeatable, 40 XP), Workout Logged (once per day, 50 XP), Impulse Resisted (repeatable, 30 XP), Content Shipped (repeatable, 60 XP). Each button must apply current streak multiplier and world weight to XP earned",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-weekly-boss-battle-system-that-triggers-on-sunday-reset-user-must-input-one-high-friction-task-name-completion-awards-500-xp-failure-to-complete-by-midnight-sunday-results-in-200-xp-penalty-track-boss-battle-status-and-completion-separately-from-daily-quests",
+      "title": "Implement Weekly Boss Battle system that triggers on Sunday reset: User must input one high-friction task name, completion awards 500 XP, failure to complete by midnight Sunday results in -200 XP penalty. Track Boss Battle status and completion separately from daily quests",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-cyber-military-themed-dashboard-ui-with-high-contrast-dark-mode-using-neon-green-for-progress-electric-blue-for-mind-actions-crimson-for-penalties-and-gold-for-boss-battle-dashboard-layout-top-section-displays-large-level-number-and-rank-title-center-section-shows-circular-progress-bar-for-xp-to-next-level-with-flame-icon-inside-showing-streak-count-bottom-section-contains-5-large-tactile-fast-action-buttons",
+      "title": "Create Cyber-Military themed dashboard UI with high-contrast dark mode using neon green for progress, electric blue for Mind actions, crimson for penalties, and gold for Boss Battle. Dashboard layout: top section displays large Level number and Rank title, center section shows circular progress bar for XP to next level with flame icon inside showing streak count, bottom section contains 5 large tactile Fast-Action buttons",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pentagon-shaped-radar-chart-visualization-showing-current-balance-across-all-5-worlds-wealth-body-mind-identity-visibility-chart-should-clearly-indicate-which-world-categories-are-being-neglected-based-on-relative-xp-distribution",
+      "title": "Implement pentagon-shaped Radar Chart visualization showing current balance across all 5 Worlds (Wealth, Body, Mind, Identity, Visibility). Chart should clearly indicate which world categories are being neglected based on relative XP distribution",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-history-log-view-displaying-chronological-list-of-all-actions-with-columns-action-name-xp-earned-including-multipliers-applied-and-timestamp-log-should-be-simple-scannable-and-show-complete-history-of-user-activity",
+      "title": "Create History Log view displaying chronological list of all actions with columns: Action name, XP Earned (including multipliers applied), and Timestamp. Log should be simple, scannable, and show complete history of user activity",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-zero-social-features-no-friends-list-no-social-feeds-no-leaderboards-comparing-users-no-multiplayer-elements-system-tracks-only-individual-user-progress-with-self-comparison-over-time-no-notification-system-user-must-manually-open-app-to-engage",
+      "title": "Ensure zero social features: no friends list, no social feeds, no leaderboards comparing users, no multiplayer elements. System tracks only individual user progress with self-comparison over time. No notification system - user must manually open app to engage",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-visual-feedback-system-for-quest-button-interactions-display-xp-earned-amount-with-animated-flash-effect-when-buttons-are-pressed-show-multipliers-applied-in-real-time-change-flame-icon-from-grey-to-orange-when-main-quest-is-completed-update-progress-bar-smoothly-after-xp-changes",
+      "title": "Implement visual feedback system for quest button interactions: display XP earned amount with animated flash effect when buttons are pressed, show multipliers applied in real-time, change flame icon from grey to orange when Main Quest is completed, update progress bar smoothly after XP changes",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Core data schema with XP, Level, Multiplier, Streak, Rank, and World Balances tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "5 World Categories (Wealth 1.5x, Body 1.0x, Mind 1.2x, Identity 1.3x, Visibility 1.1x) with weighted XP rewards",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "5 Fast-Action Quest Buttons: Main Quest Done (150 XP, once/day), Deep Work Hour (40 XP), Workout (50 XP, once/day), Impulse Resisted (30 XP), Content Shipped (60 XP)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Relapse/Penalty system: Impulse Scroll (-50 XP), Missed Main Quest resets Streak and Multiplier to 1.0x",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Streak Multiplier progression: Days 1-6 (1.0x), Days 7-20 (1.2x), Days 21-59 (1.5x), Days 60+ (2.0x God Mode)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Skill Tree Unlocks: Deep Work Tier 1 (50 hours, -10% penalty), Wealth Tier 1 (5,000 XP, 1.1x multiplier)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Weekly Boss Battle: User sets high-friction task, 500 XP reward on completion, -200 XP penalty on failure",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Cyber-Military UI: Dark mode with neon green, electric blue, crimson, and gold colors. Dashboard with Level/Rank, circular progress bar, streak flame, and 5 action buttons",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Pentagon Radar Chart showing balance across 5 Worlds to identify neglected areas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Daily Reset at 00:00: Main Quest status resets, streak-break logic triggers if not completed",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "History Log: Simple list view showing Action, XP Earned, and Timestamp",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Zero social features: No friends, feeds, or leaderboards. Self vs. Past Self only",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "No notifications system: User-initiated engagement only",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "LocalStorage data persistence for mobile web app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement user data schema with XP (Total and Current), Level calculated as sqrt(TotalXP / 100), Multiplier starting at 1.0x, Streak Count for consecutive Main Quest completions, Rank string (Drifter, Executor, Operator, Builder, Commander) based on Level, and World Balances as 5 floats for Wealth, Body, Mind, Identity, and Visibility",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Create 5 World Categories with weighted XP multipliers: WORLD_WEALTH (1.5x weight), WORLD_BODY (1.0x weight), WORLD_MIND (1.2x weight), WORLD_IDENTITY (1.3x weight), WORLD_VISIBILITY (1.1x weight). Every logged action must be tagged to one of these worlds and apply the corresponding weight multiplier",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Implement Relapse/Penalty system with Impulse Scroll button that deducts 50 XP (subject to world weight and any unlocked buffs), and automatic streak reset logic that triggers at 00:00 if Main Quest was not completed, resetting Streak Count to 0 and Multiplier to 1.0x",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement Streak Multiplier progression system: Days 1-6 use 1.0x multiplier, Days 7-20 use 1.2x, Days 21-59 use 1.5x, Days 60+ use 2.0x (God Mode). Multiplier must apply to all XP earned from quest buttons using formula: XP_Earned = BaseXP × Multiplier",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Implement Skill Tree Unlocks system that monitors cumulative totals: Deep Work Tier 1 unlocks after 50 total hours logged (reduces Impulse Scroll penalty by 10%), Wealth Tier 1 unlocks after 5,000 XP earned in Wealth world (applies 1.1x multiplier to all Wealth tasks)",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Implement daily reset mechanism that triggers at 00:00 local time: reset Main Quest completion status, reset once-per-day button availability (Workout Logged), check and trigger streak-break logic if Main Quest was not completed. Ensure all state changes are persisted to localStorage",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Implement localStorage-based data persistence for all user data including XP, Level, Multiplier, Streak Count, Rank, World Balances, action history, and unlock status. Ensure data survives page refreshes and browser sessions",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "2d",
+  "projectName": "CORE EXECUTION SYSTEM",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

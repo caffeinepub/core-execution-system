@@ -1,0 +1,201 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Core Execution System - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Implement 5 Fast-Action Quest Buttons with specific XP rewards and daily/repeatable limits",
+      "acceptanceCriteria": [
+        "Main Quest Done button can only be clicked once per day and maintains streak count",
+        "Deep Work Hour and other repeatable buttons can be clicked multiple times per day",
+        "Workout Logged is limited to once per day",
+        "All buttons calculate XP using formula: BaseXP × WorldWeight × StreakMultiplier",
+        "UI provides immediate feedback showing XP earned after each button press"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/QuestButtons.tsx",
+          "operation": "create",
+          "description": "Create QuestButtons component containing 5 quest action buttons: Main Quest Done (150 XP, once per day, maintains streak), Deep Work Hour (40 XP, repeatable), Workout Logged (50 XP, once per day), Impulse Resisted (30 XP, repeatable), and Content Shipped (60 XP, repeatable). Each button triggers backend completeQuest method with corresponding action name and world category. Buttons must display current availability status and disable when daily limit is reached. Verify the core-infrastructure component's usage instructions before implementing backend calls."
+        },
+        {
+          "path": "frontend/src/components/ImpulseScrollButton.tsx",
+          "operation": "create",
+          "description": "Create ImpulseScrollButton component that deducts 50 XP when clicked by calling backend reduceXp method. Style with crimson color to indicate penalty action. Verify the core-infrastructure component's usage instructions before implementing backend calls."
+        },
+        {
+          "path": "frontend/src/hooks/useQuestActions.ts",
+          "operation": "create",
+          "description": "Create custom hook useQuestActions that manages quest button state and interactions. Hook provides methods for completing each quest type, tracks daily completion status from UserStatus, calculates effective XP with world weights and streak multipliers, and returns loading/error states for UI feedback. Verify the core-infrastructure component's usage instructions before implementing backend calls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Weekly Boss Battle system with task input, completion tracking, and automatic penalty",
+      "acceptanceCriteria": [
+        "Boss Battle becomes available each Sunday",
+        "User can input custom task name for the weekly boss",
+        "Completion button awards 500 XP when clicked",
+        "System checks Boss Battle completion status at Sunday midnight",
+        "Uncompleted Boss Battle automatically applies -200 XP penalty",
+        "Boss Battle resets weekly independent of daily quest cycle"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BossBattle.tsx",
+          "operation": "create",
+          "description": "Create BossBattle component displaying weekly boss challenge. Component shows current boss task name from UserStatus.weeklyBoss, completion status from UserStatus.bossCompleted, and deadline from UserStatus.bossDeadline. Include input field for setting new boss task and completion button that awards 500 XP. Style with gold theme color. Component reads boss state from backend getStatus and calls completeQuest with appropriate world category on completion. Verify the core-infrastructure component's usage instructions before implementing backend calls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create Cyber-Military themed dashboard UI with high-contrast dark mode and specified color palette",
+      "acceptanceCriteria": [
+        "Dark theme with high contrast using specified color palette",
+        "Level and Rank prominently displayed at top of dashboard",
+        "Circular progress bar visualizes XP progress to next level",
+        "Flame icon displays current streak number inside progress circle",
+        "5 quest buttons are large, easily tappable, and visually distinct",
+        "Relapse button uses crimson color to indicate penalty",
+        "Overall aesthetic matches cyber-military command center theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement cyber-military dark theme with high-contrast color palette: neon green (#00ff41) for progress, electric blue (#00d4ff) for Mind actions, crimson (#dc143c) for penalties, and gold (#ffd700) for Boss Battle. Set dark background (#0a0a0a) with high contrast text. Define CSS custom properties for theme colors and apply tactical/military-inspired typography."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with cyber-military theme colors: neonGreen, electricBlue, crimson, gold. Add custom font families for tactical aesthetic. Configure dark mode utilities and high-contrast color variants."
+        },
+        {
+          "path": "frontend/src/components/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create main Dashboard component implementing cyber-military layout: top section displays Level number and Rank title prominently, center section contains circular progress visualization with flame icon showing streak count, bottom section houses QuestButtons component. Component fetches UserStatus from backend and passes state to child components. Layout uses tactical grid structure with clear visual hierarchy. Verify the core-infrastructure component's usage instructions before implementing backend calls."
+        },
+        {
+          "path": "frontend/src/components/LevelDisplay.tsx",
+          "operation": "create",
+          "description": "Create LevelDisplay component showing large Level number and Rank title (Drifter, Executor, Operator, Builder, Commander) at top of dashboard. Component receives level and rank from UserStatus and applies cyber-military styling with prominent typography and rank-specific color accents."
+        },
+        {
+          "path": "frontend/src/components/CircularProgress.tsx",
+          "operation": "create",
+          "description": "Create CircularProgress component displaying XP progress to next level as circular progress bar with neon green stroke. Component calculates percentage based on currentXp and level (next level requires (level+1)^2 * 100 XP). Center of circle contains flame icon (referencing frontend/public/assets/generated/flame-grey.dim_128x128.png or frontend/public/assets/generated/flame-orange.dim_128x128.png) with streak count overlay. Flame switches from grey to orange when Main Quest is completed. Progress bar animates smoothly using CSS transitions."
+        },
+        {
+          "path": "frontend/public/assets/generated/.gitkeep",
+          "operation": "create",
+          "description": "Create placeholder file to ensure generated assets directory exists for flame icons. The actual flame-grey.dim_128x128.png and flame-orange.dim_128x128.png images will be generated and placed in frontend/public/assets/generated/ directory."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement pentagon-shaped Radar Chart visualization showing balance across 5 Worlds",
+      "acceptanceCriteria": [
+        "Radar chart displays as a pentagon with 5 axes",
+        "Each axis represents one world category",
+        "Chart updates dynamically based on World Balances",
+        "Visual design makes neglected areas immediately obvious",
+        "Chart is appropriately sized and positioned on dashboard"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RadarChart.tsx",
+          "operation": "create",
+          "description": "Create RadarChart component rendering pentagon visualization of World Balances using SVG. Chart displays 5 axes for Wealth, Body, Mind, Identity, and Visibility with values normalized to 0-100 scale. Use neon green fill with transparency for current balance polygon and dim grey for pentagon outline. Position axes labels clearly at each vertex. Component receives worldBalances from UserStatus and recalculates on updates. Size appropriately for dashboard placement below progress circle."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create History Log view displaying chronological list of all actions with XP and timestamps",
+      "acceptanceCriteria": [
+        "History log displays all logged actions in reverse chronological order",
+        "Each entry shows action name, final XP amount earned/lost, and timestamp",
+        "Log is easily readable and accessible from main dashboard",
+        "History persists across sessions via localStorage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HistoryLog.tsx",
+          "operation": "create",
+          "description": "Create HistoryLog component displaying list of all logged actions in reverse chronological order. Each entry shows action name, XP earned/lost (with + or - prefix and appropriate color), and formatted timestamp. Component reads history from localStorage key 'actionHistory' and renders as scannable list. Apply cyber-military list styling with subtle borders and spacing. Include toggle button in Dashboard to show/hide history panel."
+        },
+        {
+          "path": "frontend/src/hooks/useActionHistory.ts",
+          "operation": "create",
+          "description": "Create custom hook useActionHistory that manages action history in localStorage. Hook provides addAction method that appends new action entries with timestamp, action name, and XP amount. Entries persist to localStorage key 'actionHistory' as JSON array. Hook returns current history array and manages state updates."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Implement visual feedback system for quest button interactions with animations and state changes",
+      "acceptanceCriteria": [
+        "XP gain displays with visual flash effect showing exact amount earned",
+        "Multiplier effect is visible in the XP feedback",
+        "Flame icon changes color from grey to orange when Main Quest is completed",
+        "Progress bar animates smoothly when XP is added",
+        "All feedback is immediate and satisfying to reinforce positive behavior"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/XpFeedback.tsx",
+          "operation": "create",
+          "description": "Create XpFeedback component that displays animated XP gain notifications when quest buttons are clicked. Component shows floating text with XP amount in format '+40 XP (×1.2x)' including applied multipliers. Animation uses CSS keyframes for flash effect and upward float motion with fade out. Component receives XP amount, world weight, and streak multiplier as props and calculates total display. Style with neon green color for positive XP and crimson for penalties."
+        },
+        {
+          "path": "frontend/src/components/QuestButtons.tsx",
+          "operation": "modify",
+          "description": "Update QuestButtons component to trigger XpFeedback animation on button click. After successful backend call, display XpFeedback with calculated XP amount and multipliers. Add tactile button feedback with scale animation on press. Update button disabled states visually with reduced opacity and cursor changes."
+        },
+        {
+          "path": "frontend/src/components/CircularProgress.tsx",
+          "operation": "modify",
+          "description": "Update CircularProgress component to switch flame icon source between frontend/public/assets/generated/flame-grey.dim_128x128.png (default) and frontend/public/assets/generated/flame-orange.dim_128x128.png (when UserStatus.mainQuestCompleted is true). Add CSS transition for smooth progress bar updates when currentXp changes using spring animation for satisfying visual feedback."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Ensure zero social features with only individual progress tracking",
+      "acceptanceCriteria": [
+        "App contains no social networking features",
+        "No sharing, following, or user discovery functionality",
+        "No push notifications or background alerts",
+        "All progress tracking is individual and private",
+        "UI focuses entirely on personal stats and self-improvement"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Ensure Dashboard component contains only individual progress tracking components: LevelDisplay, CircularProgress, RadarChart, QuestButtons, ImpulseScrollButton, and BossBattle. Do not include any social features, sharing buttons, leaderboards, or comparison metrics. Focus UI entirely on personal stats and self-improvement visualization."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Wire quest buttons and dashboard components into main app",
+      "acceptanceCriteria": [
+        "Dashboard is accessible as main view when app loads",
+        "All components are properly integrated and receive necessary state",
+        "Navigation between dashboard sections works smoothly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update App component to render Dashboard as the main view. Remove any placeholder content and establish Dashboard as the single-page application view. Ensure proper state management setup for UserStatus from backend and pass to Dashboard. Handle initial backend registerUser call on first app load. Verify the core-infrastructure component's usage instructions before implementing backend integration."
+        }
+      ]
+    }
+  ]
+}
